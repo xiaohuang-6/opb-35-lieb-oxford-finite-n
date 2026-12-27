@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "OPB-35",
+  "models": [
+    "Antigravity agent"
+  ],
+  "harness": "Antigravity",
+  "started": "2026-12-26T22:10:25Z",
+  "ended": "2026-12-27T19:21:44Z",
+  "events": 2196,
+  "events_with_time": 2196,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": true,
+  "omitted": [],
+  "removed": {
+    "home directory": 1,
+    "local paths and username": 4824
+  },
+  "sources": [
+    {
+      "file": "transcript.jsonl",
+      "sha256": "448d6b3a66f8dde2c89d2314469214e0e245e9e1e60d4112d29f63663398c238",
+      "records": 1578
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "problem": "OPB Problem 35 (lieb-oxford-finite-n)",
+  "score": 47.7193,
+  "level": "A",
+  "milestone": "L3",
+  "records_version": "5a39e0d829d5",
+  "files": {
+    "README.md": {
+      "bytes": 8368,
+      "sha256": "0184c7a59f9384b3a7acf5749986af7d0fec3c1d2a2fa4956899724fa9e63c3c"
+    },
+    "check_output.txt": {
+      "bytes": 3473,
+      "sha256": "6e1b91e1c7bf6b95cacc7d1bc1488bfb7050eb40a282855e778bfd10fc539755"
+    },
+    "log.md": {
+      "bytes": 9449,
+      "sha256": "fb1036d8a850800c6739c35cdda39ad46965370ec96ef230f21d40685a763b92"
+    },
+    "src/Makefile": {
+      "bytes": 798,
+      "sha256": "60d94cd58a949a28911ddd368dd4239cbf707d95403f13069a4f608b15fecff6"
+    },
+    "src/adaptive_refine_driver_v2.py": {
+      "bytes": 8067,
+      "sha256": "2bc3feff2ddc3135995997f5c4c1d3815d5a1dc23734675c4b1bd9d1903bb6ad"
+    },
+    "src/adaptive_refine_v2.cpp": {
+      "bytes": 21764,
+      "sha256": "4cdeca0dd851ca25b9f540497f5446542236ddda9be1a1eba1773bcfd46d83fb"
+    },
+    "src/blas_ipm.py": {
+      "bytes": 6521,
+      "sha256": "78f19cc5c1741aceb6cc71cb36f6cadd1f1246bf7b5d93f4c9f1b760873dd44a"
+    },
+    "src/ipm_adat.cpp": {
+      "bytes": 2302,
+      "sha256": "0b0c02acf24cf79f6d37a84819450e564d1b122dce541b83e5097aa63d14e38d"
+    },
+    "src/kant_n60_ms_v3.py": {
+      "bytes": 21441,
+      "sha256": "97531d9e7fbcba67b2146605ad73c15b626f4c26c81e935e0526b55e63b067f1"
+    },
+    "src/kant_n60_pricer.cpp": {
+      "bytes": 13225,
+      "sha256": "e62e54621c50abce4ccd01797379106dc264c0316a7dec939d672c3490f2ad0e"
+    },
+    "src/kant_n60_pricer_v4.cpp": {
+      "bytes": 11967,
+      "sha256": "e835ebcc83abe195d6d7ebb4c3290c6529901f2e94ac47e3238151fee14916d1"
+    },
+    "src/kant_resume_b.py": {
+      "bytes": 24299,
+      "sha256": "db5aec0ef18cd22e5935d360ed9b33cc2cf8fef73c5bb876d15cb075b052a1fc"
+    },
+    "src/kant_v4_multibasin.py": {
+      "bytes": 14351,
+      "sha256": "7469a7c8550f983ac9f4abd2a9e4dfa5fad237a51e4a88630adefa0b1e18c4d5"
+    },
+    "src/kant_v4_resume.py": {
+      "bytes": 6900,
+      "sha256": "8823930ff2ef04446c47c8836d90968b3cb760892b8ff30e0f3ea01b1bb81b4d"
+    },
+    "src/kantorovich_core.cpp": {
+      "bytes": 26572,
+      "sha256": "a3ce831c7bb8c16af3637a6139aa2ca3cbccb5fd5fed4826bc05ca82f17b4fa1"
+    },
+    "src/kantorovich_driver.py": {
+      "bytes": 30969,
+      "sha256": "115abbc2e74c43cf39e3e03e43f529be9df331df7be8fa350227d2636064122d"
+    },
+    "src/lo_turbo_sa_v6.cpp": {
+      "bytes": 45823,
+      "sha256": "5ec0eb7b3576f00ba8c656db9c96405b8f12a39098401a6ffa4ba1988a6d7812"
+    },
+    "src/make_tamper_tests.py": {
+      "bytes": 4026,
+      "sha256": "f90b42d76a07e6f228f1139f29655e12d38791a344a516a30f069df0e3baa805"
+    },
+    "src/n2_deboor_q128.cpp": {
+      "bytes": 20316,
+      "sha256": "70eeaaa17d21f575c5de75a1f637dcaa51791a519b27ee97cdb3750ab6770941"
+    },
+    "src/split_wide_pieces.py": {
+      "bytes": 6044,
+      "sha256": "624433b44263108da398bf0370a0e5027841925882c20747b717635c256cad04"
+    },
+    "submission/N10.json": {
+      "bytes": 9201113,
+      "sha256": "935e3cd50f95ceeed1ed19ae8f200c19efcd8d1dab704e6d93f3419dcfc79432"
+    },
+    "submission/N2.json": {
+      "bytes": 646197,
+      "sha256": "7a3bad9aadeaf43382a4a202b814d06e380ab4f7083e45f2fbe0ec8f5899c67a"
+    },
+    "submission/N3.json": {
+      "bytes": 2480396,
+      "sha256": "a2a9576c871033e840ab50bd100fe8653a419c913fa45f02eb905fd1c7209408"
+    },
+    "submission/N4.json": {
+      "bytes": 3600615,
+      "sha256": "6e16cb8a070294192fb871d6ae0ebc214905158ede8a1af97e19511a4c59b0c8"
+    },
+    "submission/N60.json": {
+      "bytes": 17101758,
+      "sha256": "3745c7eafb76707696da479696a6db92a35fcdbde2a6c8958fb5a3fc691d4f68"
+    },
+    "trace/manifest.json": {
+      "bytes": 577,
+      "sha256": "8254c78640906170ca8de71203c923b58cc11eb7b4c0ecee722902c998bf1f91"
+    },
+    "trace/session.jsonl": {
+      "bytes": 3071154,
+      "sha256": "aee425466a3e36f5ece36a6af3ba6dd034681926f6e5fb8c90290325768f4d0b"
+    }
+  }
+}
