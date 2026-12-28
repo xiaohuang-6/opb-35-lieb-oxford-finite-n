@@ -7,9 +7,8 @@ Discovered breakthroughs combined in one clean driver:
   1. Uses v4 C++/OpenMP pricer allowing same-shell multi-electron clusters
      (m = 2 antipodal pair, 3 triangle, 4 tetrahedron, ..., max_mult <= 12) —
      completely legal in check.py via counter-moving speed = +/-m (MAX_SPEED=64)!
-  2. Pools ALL diverse basins at B=240 (v20d, v22, v26, ALL v17_topo topologies!)
-     remember union(v22, v23) alone jumped +16.4e-6 in 0.2s!!
-  3. Uses the optimal R(t) from v26_wide/N60_v26_B1920_wide_ad2.json (not stale v20d)!
+  2. Optionally pools diverse basins at B=240 via --pool_npz and --pool_lo flags.
+  3. Uses the supplied --R_from_json profile (for outer R(t) feedback).
   4. Runs exact rm_avg + refine_2x_smart (libkant60.so) + highs-ds (B<=480) ->
      highs-ipm (B>=960) + high-fidelity rounding (dm up to 65536) + GL4 sign-flips!
 """
@@ -220,26 +219,35 @@ def main():
     ap.add_argument("--max_mult", type=int, default=12)
     ap.add_argument("--wall_min", type=float, default=20.0)
     ap.add_argument("--seed", type=int, default=28001)
+    ap.add_argument("--pool_npz", default="", help="Comma-separated glob/paths of .npz checkpoints to pool")
+    ap.add_argument("--pool_lo", default="", help="Comma-separated glob/paths of lo_opt .txt files to pool")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     t0 = time.time()
 
-    DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     N, M, K_full, _, ref_bins, ref_dirs = K3.load_lo(args.ref_lo)
     R_full = load_R_from_json(args.R_from_json, N, K_full)
     print(f"Loaded R(t) from {args.R_from_json} (R1={R_full[1]:.3e}, 1-R[-2]={1-R_full[-2]:.3e})", flush=True)
 
-    # Seed pool at B=240: UNION of v20d, v22, v23, v26, AND ALL v17_topo topologies!
+    # Seed pool at B=240: ref_lo plus any user-supplied --pool_npz / --pool_lo files.
     B = 240
     col_d = {}
-    n_v20 = add_lo_to_pool(col_d, args.ref_lo, B)
-    n_v22 = add_npz_to_pool(col_d, f"{DIR}/runs/v22_k60v2/kant60_B240.npz", B)
-    n_v23 = add_npz_to_pool(col_d, f"{DIR}/runs/v23_k60v3/kantN60_B240.npz", B)
-    n_v26 = add_npz_to_pool(col_d, f"{DIR}/runs/v26_wide/kantN60_B1920.npz", B)
-    n_top = 0
-    for lp in sorted(glob.glob(f"{DIR}/runs/v17_topo/init_*.txt")):
-        n_top += add_lo_to_pool(col_d, lp, B)
-    print(f"Multi-basin pool B=240: v20={n_v20} v22={n_v22} v23={n_v23} v26={n_v26} v17_topo={n_top} -> total={len(col_d)}", flush=True)
+    n_ref = add_lo_to_pool(col_d, args.ref_lo, B)
+    n_npz = 0
+    for pat in args.pool_npz.split(","):
+        pat = pat.strip()
+        if not pat:
+            continue
+        for npzp in sorted(glob.glob(pat)):
+            n_npz += add_npz_to_pool(col_d, npzp, B)
+    n_lo = 0
+    for pat in args.pool_lo.split(","):
+        pat = pat.strip()
+        if not pat:
+            continue
+        for lp in sorted(glob.glob(pat)):
+            n_lo += add_lo_to_pool(col_d, lp, B)
+    print(f"Multi-basin pool B=240: ref={n_ref} npz={n_npz} lo={n_lo} -> total={len(col_d)}", flush=True)
 
     # Reference E at each B (v20d projected onto R_full)
     scales_cfg = [
@@ -254,12 +262,14 @@ def main():
             B, R, rm, cols_b, cols_d, _ = K3.refine_2x_smart(
                 N, R_full, B, cols_b, cols_d, ref_bins, ref_dirs, K_full
             )
-            # Also merge v26 (and v22/v23 where divisible) into col_d!
+            # Also merge any user-supplied --pool_npz files whose B is divisible by current B.
             cd_m = {c: d for c, d in zip(cols_b, cols_d)}
-            add_npz_to_pool(cd_m, f"{DIR}/runs/v22_k60v2/kant60_B{B}.npz", B)
-            add_npz_to_pool(cd_m, f"{DIR}/runs/v23_k60v3/kantN60_B{B}.npz", B)
-            add_npz_to_pool(cd_m, f"{DIR}/runs/v26_wide/kantN60_B1920.npz", B)
-            add_npz_to_pool(cd_m, f"{DIR}/runs/v27_split/kantN60_B1920.npz", B)
+            for pat in args.pool_npz.split(","):
+                pat = pat.strip()
+                if not pat:
+                    continue
+                for npzp in sorted(glob.glob(pat)):
+                    add_npz_to_pool(cd_m, npzp, B)
             cols_b = list(cd_m.keys()); cols_d = [cd_m[c] for c in cols_b]
         else:
             R = R_full[::(K_full // B_tgt)].copy()
